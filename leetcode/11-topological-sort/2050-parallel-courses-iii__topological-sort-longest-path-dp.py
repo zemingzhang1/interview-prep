@@ -92,9 +92,48 @@ max(finish).
     Space : O(n + m) -- adjacency list + in-degree + finish arrays
 
 Iterative throughout, so the 5*10^4-long chain is safe.
+
+MY SUBMISSION
+-------------------------------------------------------------------------------
+Accepted 2026-11-10, 205 ms (beats 9.07%), 48 MB (beats 35.57%).
+Submission 2192940471. adjList[node] = [indegree, [neighbours]].
+
+What I got wrong first (five Wrong Answers before this one):
+    I walked the DAG **level by level** and added one number per level to a
+    running `total_time` -- the time of the course in that level with the most
+    outgoing edges, breaking ties by the longer course:
+
+        for cur in curLevel:
+            if adjList[cur][2] > maxEdge:      # out-degree
+                maxEdge, maxTime = adjList[cur][2], time[cur - 1]
+        total_time += maxTime
+
+    Two things wrong with that:
+      1. Out-degree has nothing to do with the critical path. A course with
+         many successors is not necessarily the one that delays them.
+      2. A level does not have a single cost. Courses inside one level finish
+         at different times, and a course in the next level waits only on its
+         own prerequisites -- not on every course of the previous level. Summing
+         a maximum per level answers a different question.
+
+    The fix is to stop thinking in levels and keep an earliest-finish time per
+    *node*, relaxing it along each edge:
+
+        finish[nxt] = max(finish[nxt], finish[cur] + time[nxt - 1])
+
+    and to return max(finish.values()) rather than a running sum. The BFS
+    queue is then only there to guarantee topological order -- it is not the
+    unit of accounting.
+
+Speed note for a reread: 205 ms is correct but on the slow side (beats 9%).
+The algorithm is already O(n + m); the overhead is the dict-of-lists graph.
+Plain lists indexed 0..n (`adj = [[] for _ in range(n + 1)]`, `indeg = [0] *
+(n + 1)`, `finish = [0] * (n + 1)`) do the same work with far less hashing.
+Worth rewriting once as a variant file to feel the difference.
 """
 
 from collections import deque
+from typing import List  # LeetCode pre-imports this; needed to run standalone
 
 META = {
     "source": "leetcode",
@@ -109,10 +148,15 @@ META = {
     "date_done": "2026-11-10",
     "time_complexity": "O(n + m)",
     "space_complexity": "O(n + m)",
+    "runtime": "205 ms (beats 9.07%)",
+    "memory": "48 MB (beats 35.57%)",
+    "submission_id": 2192940471,
+    "attempts": "5 Wrong Answers + 2 Runtime Errors before the first Accepted",
     "notes": (
-        "finish[v] = max(finish[prereqs]) + time[v], relaxed in topological "
-        "order. Watch the recursion limit if you reach for DFS + memo: a "
-        "50k-long chain overflows CPython's default 1000 frames."
+        "Five WAs from summing one max per BFS level, picking the course with "
+        "the most outgoing edges. Levels are not the unit of accounting: keep "
+        "finish[v] = max(finish[v], finish[u] + time[v]) per node and return "
+        "max(finish), with the queue only enforcing topological order."
     ),
 }
 
@@ -120,42 +164,59 @@ META = {
 # =============================================================================
 # SOLUTION
 #
-# !! PLACEHOLDER !! This is a reference implementation, not your accepted
-# submission. Paste your own LeetCode submission over the body of
-# minimumTime() (keeping the signature) and the tests below run against it.
+# My accepted submission (2192940471, 2026-11-10), verbatim. The only change
+# is that its `from collections import deque` moved to the top of this file.
 # =============================================================================
+
+# Initialize the queue
+
+
 class Solution:
+    def convertAdjList(self, n, relations: list[list[int]]) -> dict[int : List[int]]:
+        adjList = {}
+        for i in relations:
+            prev = i[0]
+            next = i[1]
+
+            if prev in adjList:
+                adjList[prev][1].append(next)
+                if next not in adjList:
+                    adjList[next] = [1, []]
+                else:
+                    adjList[next][0] += 1
+            else:
+                adjList[prev] = [0, [next]]
+                if next not in adjList:
+                    adjList[next] = [1, []]
+                else:
+                    adjList[next][0] += 1
+
+        for i in range(1, n + 1):
+            if i not in adjList:
+                adjList[i] = [0, []]
+
+        return adjList
+
     def minimumTime(self, n: int, relations: list[list[int]], time: list[int]) -> int:
-        # Courses are 1-indexed in the input; leave index 0 unused so the code
-        # reads the same way the problem statement does.
-        adj = [[] for _ in range(n + 1)]
-        indegree = [0] * (n + 1)
+        q = deque()
+        adjList = self.convertAdjList(n, relations)
+        finish = {i: 0 for i in range(0, n + 1)}
 
-        for prev, nxt in relations:
-            adj[prev].append(nxt)
-            indegree[nxt] += 1
+        for i in adjList:
+            if adjList[i][0] == 0:
+                q.append(i)
+                finish[i] = time[i - 1]
 
-        # finish[v] is only final once v has been popped from the queue.
-        finish = [0] * (n + 1)
-        queue = deque()
+        while q:
+            cur = q.popleft()
 
-        for course in range(1, n + 1):
-            if indegree[course] == 0:
-                finish[course] = time[course - 1]  # can start at month 0
-                queue.append(course)
+            for nxt in adjList[cur][1]:
+                adjList[nxt][0] -= 1
+                finish[nxt] = max(finish[nxt], finish[cur] + time[nxt - 1])
+                if adjList[nxt][0] == 0:
+                    q.append(nxt)
 
-        while queue:
-            course = queue.popleft()
-            for nxt in adj[course]:
-                # Relax: nxt cannot finish before this prerequisite does.
-                candidate = finish[course] + time[nxt - 1]
-                if candidate > finish[nxt]:
-                    finish[nxt] = candidate
-                indegree[nxt] -= 1
-                if indegree[nxt] == 0:
-                    queue.append(nxt)
-
-        return max(finish)
+        return max(finish.values())
 
 
 # =============================================================================
