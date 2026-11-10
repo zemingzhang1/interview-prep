@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Prep Tracker</title>
+<style>
+  :root {
+    --bg: #ffffff; --fg: #1a1a1a; --muted: #6b7280; --line: #e5e7eb;
+    --card: #f9fafb; --accent: #2563eb;
+    --easy: #15803d; --medium: #b45309; --hard: #b91c1c;
+    --done: #dcfce7; --done-fg: #15803d; --wip: #dbeafe; --wip-fg: #1d4ed8;
+    --redo: #fee2e2; --redo-fg: #b91c1c; --todo: #f3f4f6; --todo-fg: #6b7280;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1115; --fg: #e6e6e6; --muted: #9ca3af; --line: #272b33;
+      --card: #16181d; --accent: #60a5fa;
+      --easy: #4ade80; --medium: #fbbf24; --hard: #f87171;
+      --done: #14301f; --done-fg: #4ade80; --wip: #15243d; --wip-fg: #60a5fa;
+      --redo: #3b1618; --redo-fg: #f87171; --todo: #1e2127; --todo-fg: #9ca3af;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 16px 64px; background: var(--bg); color: var(--fg);
+    font: 15px/1.5 ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 1200px; margin: 0 auto; }
+  h1 { font-size: 24px; margin: 0 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.06em;
+       color: var(--muted); margin: 40px 0 12px; font-weight: 600; }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line);
+           vertical-align: top; }
+  th { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em;
+       color: var(--muted); font-weight: 600; white-space: nowrap; }
+  tbody tr:hover { background: var(--card); }
+  td.num, td.cx { font-variant-numeric: tabular-nums; white-space: nowrap;
+                  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+                  font-size: 12.5px; color: var(--muted); }
+  td.notes { color: var(--muted); max-width: 360px; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a.code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  .diff.easy { color: var(--easy); } .diff.medium { color: var(--medium); }
+  .diff.hard { color: var(--hard); }
+  .diff { font-weight: 600; font-size: 12.5px; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 999px;
+          font-size: 11.5px; font-weight: 600; white-space: nowrap; }
+  .pill.done { background: var(--done); color: var(--done-fg); }
+  .pill.wip { background: var(--wip); color: var(--wip-fg); }
+  .pill.redo { background: var(--redo); color: var(--redo-fg); }
+  .pill.todo { background: var(--todo); color: var(--todo-fg); }
+  .track { display: inline-block; width: 140px; height: 6px; border-radius: 999px;
+           background: var(--line); overflow: hidden; vertical-align: middle; }
+  .fill { height: 100%; background: var(--accent); }
+  .pct { margin-left: 8px; font-size: 12px; color: var(--muted);
+         font-variant-numeric: tabular-nums; }
+  .cards { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0 0; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+          padding: 12px 16px; min-width: 110px; }
+  .card .k { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em;
+             color: var(--muted); }
+  .card .v { font-size: 22px; font-weight: 650; font-variant-numeric: tabular-nums; }
+  footer { margin-top: 48px; color: var(--muted); font-size: 12px; }
+  @media (max-width: 760px) {
+    td.notes, th.notes, td.cx, th.cx { display: none; }
+    body { padding-left: 16px; padding-right: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Interview prep tracker</h1>
+  <p class="sub">Generated from the solution files in this repo. Click a problem
+  for LeetCode, or <strong>code</strong> for the solution, its test cases and
+  the full problem statement.</p>
+
+  <div class="cards">
+    <div class="card"><div class="k">Written up</div><div class="v">3</div></div>
+    <div class="card"><div class="k">Done</div><div class="v">1</div></div>
+    <div class="card"><div class="k">Topics</div><div class="v">3</div></div>
+  </div>
+
+  <h2>Problems</h2>
+  <table>
+    <thead><tr>
+      <th>#</th><th>Topic</th><th>Problem</th><th>Difficulty</th>
+      <th>Data structure / algorithm</th><th>Status</th><th>Date done</th>
+      <th class="cx">Time</th><th>Code</th><th class="notes">Notes</th>
+    </tr></thead>
+    <tbody>
+            <tr><td class=num>1</td><td>Arrays and hashing</td><td>Total Market Cap by Index</td><td class='diff easy'>Easy</td><td>Group-by aggregation with a dict / defaultdict</td><td><span class='pill wip'>In progress</span></td><td class=num></td><td class=cx></td><td><a class=code href='../non-leetcode/recruiter-style/total-market-cap-by-index__hash-map-aggregation.py'>code</a></td><td class=notes>Recruiter-described problem, not on LeetCode. Also practises parsing raw CSV/JSON into records first. TODOs still open.</td></tr>
+      <tr><td class=num>2</td><td>Trees and BST</td><td>Core Resource Tree (count insert() calls)</td><td class='diff medium'>Medium</td><td>BST insertion with a call counter</td><td><span class='pill wip'>In progress</span></td><td class=num></td><td class=cx></td><td><a class=code href='../non-leetcode/recruiter-style/core-resource-tree__bst-insert-call-count.py'>code</a></td><td class=notes>Recruiter-described problem, not on LeetCode. TODOs still open.</td></tr>
+      <tr><td class=num>3</td><td>Topological sort</td><td><a href="https://leetcode.com/problems/parallel-courses-iii/" target="_blank" rel="noopener">Parallel Courses III</a></td><td class='diff hard'>Hard</td><td>Kahn&#x27;s algorithm + longest-path DP on a DAG</td><td><span class='pill done'>Done</span></td><td class=num>2026-11-10</td><td class=cx>O(n + m)</td><td><a class=code href='../leetcode/11-topological-sort/2050-parallel-courses-iii__topological-sort-longest-path-dp.py'>code</a></td><td class=notes>finish[v] = max(finish[prereqs]) + time[v], relaxed in topological order. Watch the recursion limit if you reach for DFS + memo: a 50k-long chain overflows CPython&#x27;s default 1000 frames.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Progress by topic</h2>
+  <table>
+    <thead><tr>
+      <th>Topic</th><th>Written up</th><th>Done</th><th>Redo</th><th>Progress</th>
+    </tr></thead>
+    <tbody>
+            <tr><td>Arrays and hashing</td><td class=num>1</td><td class=num>0</td><td class=num>0</td><td class=bar><div class=track><div class=fill style='width:0%'></div></div><span class=pct>0%</span></td></tr>
+      <tr><td>Trees and BST</td><td class=num>1</td><td class=num>0</td><td class=num>0</td><td class=bar><div class=track><div class=fill style='width:0%'></div></div><span class=pct>0%</span></td></tr>
+      <tr><td>Topological sort</td><td class=num>1</td><td class=num>1</td><td class=num>0</td><td class=bar><div class=track><div class=fill style='width:100%'></div></div><span class=pct>100%</span></td></tr>
+    </tbody>
+  </table>
+
+  <footer>Built 2026-11-10 by tools/build_tracker.py &middot; counts cover the
+  problems written up in this repo, not the full study list.</footer>
+</div>
+</body>
+</html>

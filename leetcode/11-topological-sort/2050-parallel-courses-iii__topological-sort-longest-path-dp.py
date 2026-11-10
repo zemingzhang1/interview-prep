@@ -1,0 +1,270 @@
+"""
+2050. Parallel Courses III                                               [Hard]
+===============================================================================
+LeetCode : https://leetcode.com/problems/parallel-courses-iii/
+Topic    : Topological sort
+Pattern  : Kahn's algorithm (BFS topological order) + longest-path DP on a DAG
+Tags     : Array, Dynamic Programming, Graph Theory, Topological Sort,
+           Directed Acyclic Graph
+Acceptance at time of writing: 66.8% (130.6K accepted / 195.5K submissions)
+
+PROBLEM (verbatim)
+-------------------------------------------------------------------------------
+You are given an integer `n`, which indicates that there are `n` courses
+labeled from `1` to `n`. You are also given a 2D integer array `relations`
+where `relations[j] = [prevCourse_j, nextCourse_j]` denotes that course
+`prevCourse_j` has to be completed **before** course `nextCourse_j`
+(prerequisite relationship). Furthermore, you are given a **0-indexed**
+integer array `time` where `time[i]` denotes how many **months** it takes to
+complete the `(i+1)th` course.
+
+You must find the **minimum** number of months needed to complete all the
+courses following these rules:
+
+  - You may start taking a course at **any time** if the prerequisites are met.
+  - **Any number of courses** can be taken at the **same time**.
+
+Return *the **minimum** number of months needed to complete all the courses*.
+
+Note: The test cases are generated such that it is possible to complete every
+course (i.e., the graph is a directed acyclic graph).
+
+EXAMPLES
+-------------------------------------------------------------------------------
+Example 1:
+    Input:  n = 3, relations = [[1,3],[2,3]], time = [3,2,5]
+    Output: 8
+    Explanation: We start course 1 and course 2 simultaneously at month 0.
+        Course 1 takes 3 months and course 2 takes 2 months to complete
+        respectively. Thus, the earliest time we can start course 3 is at
+        month 3, and the total time required is 3 + 5 = 8 months.
+
+Example 2:
+    Input:  n = 5, relations = [[1,5],[2,5],[3,5],[3,4],[4,5]], time = [1,2,3,4,5]
+    Output: 12
+    Explanation: You can start courses 1, 2, and 3 at month 0. You can
+        complete them after 1, 2, and 3 months respectively. Course 4 can be
+        taken only after course 3 is completed, i.e., after 3 months. It is
+        completed after 3 + 4 = 7 months. Course 5 can be taken only after
+        courses 1, 2, 3, and 4 have been completed, i.e., after
+        max(1,2,3,7) = 7 months. Thus, the minimum time needed to complete
+        all the courses is 7 + 5 = 12 months.
+
+CONSTRAINTS / TEST SCALE
+-------------------------------------------------------------------------------
+    1 <= n <= 5 * 10^4
+    0 <= relations.length <= min(n * (n - 1) / 2, 5 * 10^4)
+    relations[j].length == 2
+    1 <= prevCourse_j, nextCourse_j <= n
+    prevCourse_j != nextCourse_j
+    All the pairs [prevCourse_j, nextCourse_j] are unique.
+    time.length == n
+    1 <= time[i] <= 10^4
+    The given graph is a directed acyclic graph.
+
+What the scale implies:
+    * n and m are both up to 5*10^4, so an O(n + m) sweep is what is expected;
+      anything O(n * m) or O(n^2) will TLE.
+    * Worst-case answer is 5*10^4 * 10^4 = 5*10^8. Fine in Python; fits in a
+      signed 32-bit int only with room to spare, worth a thought in C++/Java.
+    * A chain of 5*10^4 nodes means a *recursive* DFS blows CPython's default
+      recursion limit (1000). Either stay iterative (Kahn, below) or raise the
+      limit. This is the most common way an otherwise-correct solution fails.
+    * relations.length may be 0: every course is independent, so the answer is
+      simply max(time).
+
+APPROACH
+-------------------------------------------------------------------------------
+Let finish[v] = the earliest month course v can be finished.
+
+A course can start only once every prerequisite has finished, so:
+
+    start[v]  = max(finish[u] for every edge u -> v)   (0 if v has no prereqs)
+    finish[v] = start[v] + time[v]
+
+That recurrence is a longest path in a weighted DAG, which is well defined
+precisely because the graph is acyclic. Process nodes in topological order
+(Kahn / BFS on in-degrees) so that every prerequisite of v is already final by
+the time v is popped, relaxing each outgoing edge on the way. The answer is
+max(finish).
+
+    Time  : O(n + m) -- one pass to build the graph, one pass over the queue
+    Space : O(n + m) -- adjacency list + in-degree + finish arrays
+
+Iterative throughout, so the 5*10^4-long chain is safe.
+"""
+
+from collections import deque
+
+META = {
+    "source": "leetcode",
+    "id": 2050,
+    "title": "Parallel Courses III",
+    "slug": "parallel-courses-iii",
+    "url": "https://leetcode.com/problems/parallel-courses-iii/",
+    "difficulty": "Hard",
+    "topic": "Topological sort",
+    "pattern": "Kahn's algorithm + longest-path DP on a DAG",
+    "status": "Done",
+    "date_done": "2026-11-10",
+    "time_complexity": "O(n + m)",
+    "space_complexity": "O(n + m)",
+    "notes": (
+        "finish[v] = max(finish[prereqs]) + time[v], relaxed in topological "
+        "order. Watch the recursion limit if you reach for DFS + memo: a "
+        "50k-long chain overflows CPython's default 1000 frames."
+    ),
+}
+
+
+# =============================================================================
+# SOLUTION
+#
+# !! PLACEHOLDER !! This is a reference implementation, not your accepted
+# submission. Paste your own LeetCode submission over the body of
+# minimumTime() (keeping the signature) and the tests below run against it.
+# =============================================================================
+class Solution:
+    def minimumTime(self, n: int, relations: list[list[int]], time: list[int]) -> int:
+        # Courses are 1-indexed in the input; leave index 0 unused so the code
+        # reads the same way the problem statement does.
+        adj = [[] for _ in range(n + 1)]
+        indegree = [0] * (n + 1)
+
+        for prev, nxt in relations:
+            adj[prev].append(nxt)
+            indegree[nxt] += 1
+
+        # finish[v] is only final once v has been popped from the queue.
+        finish = [0] * (n + 1)
+        queue = deque()
+
+        for course in range(1, n + 1):
+            if indegree[course] == 0:
+                finish[course] = time[course - 1]  # can start at month 0
+                queue.append(course)
+
+        while queue:
+            course = queue.popleft()
+            for nxt in adj[course]:
+                # Relax: nxt cannot finish before this prerequisite does.
+                candidate = finish[course] + time[nxt - 1]
+                if candidate > finish[nxt]:
+                    finish[nxt] = candidate
+                indegree[nxt] -= 1
+                if indegree[nxt] == 0:
+                    queue.append(nxt)
+
+        return max(finish)
+
+
+# =============================================================================
+# TESTS
+# =============================================================================
+# Each case is (name, kwargs, expected).
+CASES = [
+    (
+        "example 1",
+        {"n": 3, "relations": [[1, 3], [2, 3]], "time": [3, 2, 5]},
+        8,
+    ),
+    (
+        "example 2",
+        {
+            "n": 5,
+            "relations": [[1, 5], [2, 5], [3, 5], [3, 4], [4, 5]],
+            "time": [1, 2, 3, 4, 5],
+        },
+        12,
+    ),
+    # --- edge cases ---------------------------------------------------------
+    (
+        "single course, no relations",
+        {"n": 1, "relations": [], "time": [7]},
+        7,
+    ),
+    (
+        "no relations at all -> all in parallel -> max(time)",
+        {"n": 4, "relations": [], "time": [4, 9, 2, 6]},
+        9,
+    ),
+    (
+        "pure chain -> sum(time)",
+        {"n": 4, "relations": [[1, 2], [2, 3], [3, 4]], "time": [1, 2, 3, 4]},
+        10,
+    ),
+    (
+        "diamond -> longest branch wins",
+        {"n": 4, "relations": [[1, 2], [1, 3], [2, 4], [3, 4]], "time": [1, 10, 2, 1]},
+        12,
+    ),
+    (
+        "two disconnected components -> slower component wins",
+        {"n": 4, "relations": [[1, 2], [3, 4]], "time": [1, 1, 5, 5]},
+        10,
+    ),
+    (
+        "a slow prerequisite does not delay an independent course",
+        {"n": 3, "relations": [[1, 2]], "time": [100, 1, 3]},
+        101,
+    ),
+]
+
+
+def _stress_chain(n=50_000):
+    """Worst-case depth: 1 -> 2 -> ... -> n. Catches recursion-limit blowups."""
+    relations = [[i, i + 1] for i in range(1, n)]
+    time = [1] * n
+    return {"n": n, "relations": relations, "time": time}, n
+
+
+def _stress_wide(n=50_000, m=50_000):
+    """Worst-case breadth: m edges fanning into the last node."""
+    relations = [[i, n] for i in range(1, min(m, n - 1) + 1)]
+    time = [1] * (n - 1) + [10_000]
+    return {"n": n, "relations": relations, "time": time}, 10_001
+
+
+def main():
+    import time as _time
+
+    solver = Solution()
+    passed = failed = 0
+
+    print(f"{META['id']}. {META['title']}  [{META['difficulty']}]")
+    print(META["url"])
+    print("-" * 79)
+
+    for name, kwargs, expected in CASES:
+        got = solver.minimumTime(**kwargs)
+        ok = got == expected
+        passed += ok
+        failed += not ok
+        print(f"{'PASS' if ok else 'FAIL'}  {name}")
+        if not ok:
+            print(f"      input    : {kwargs}")
+            print(f"      expected : {expected}")
+            print(f"      got      : {got}")
+
+    print("-" * 79)
+    print("Max-constraint runs (n = 5*10^4, m ~ 5*10^4):")
+    for label, build in (("deep chain", _stress_chain), ("wide fan-in", _stress_wide)):
+        kwargs, expected = build()
+        t0 = _time.perf_counter()
+        got = solver.minimumTime(**kwargs)
+        elapsed = (_time.perf_counter() - t0) * 1000
+        ok = got == expected
+        passed += ok
+        failed += not ok
+        print(
+            f"{'PASS' if ok else 'FAIL'}  {label:<12} {elapsed:7.1f} ms   "
+            f"expected {expected}, got {got}"
+        )
+
+    print("-" * 79)
+    print(f"{passed} passed, {failed} failed")
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
