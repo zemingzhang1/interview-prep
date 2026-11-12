@@ -164,8 +164,12 @@ the sheet structure, the sync direction, and the study plan.
   carried over, and that is where the 99th-percentile memory comes from. Tests
   validate the *ordering* rather than comparing to a literal list, since any
   valid topological order is a correct answer.
-- 2026-11-12: Sheet back-filled for both. `Tracker!F104:H104` (#103) and
-  `Tracker!F110:H110` (#109) set to Done, with the date and the notes above.
+- 2026-11-12: Sheet back-filled for both. `Tracker!F104:H104` (#103) set to
+  Done; `Tracker!F110:H110` (#109) set to **Redo**, retry from 2026-11-15 —
+  five Wrong Answers is what Redo is for. Both carry the date and the notes
+  above, and the solution file's `META["status"]` matches the sheet.
+  The `__kahn-flat-arrays` variant of 2050 stays Done: it is a reference
+  rewrite, not an attempt, so it is not the thing being redone.
   Column I `Repo link` left empty on both — nothing to link to until the repo
   is pushed. `Progress` recalculated on its own: Topological sort 2/13 (15%),
   total 3/177 (2%).

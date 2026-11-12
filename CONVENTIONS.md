@@ -88,8 +88,13 @@ META = {
 }
 ```
 
-`status` uses the same four values as the spreadsheet. **Redo** means solved
-with a hint or wrong — retry in a few days.
+`status` uses the same four values as the spreadsheet, and the spreadsheet is
+the source of truth for it. **Redo** means solved with a hint or wrong — retry
+in a few days; such a file also carries an optional `redo_after` date, and
+keeps its original `date_done` so the first solve is still on the record.
+
+Optional keys any file may add, ignored by the tracker unless it knows them:
+`runtime`, `memory`, `submission_id`, `attempts`, `redo_after`, `variant_of`.
 
 ### 3. `class Solution`
 

@@ -150,8 +150,9 @@ META = {
     "difficulty": "Hard",
     "topic": "Topological sort",
     "pattern": "Kahn's algorithm + longest-path DP on a DAG",
-    "status": "Done",
+    "status": "Redo",  # five WAs before the Accept -- retry from 2026-11-15
     "date_done": "2026-11-10",
+    "redo_after": "2026-11-15",
     "time_complexity": "O(n + m)",
     "space_complexity": "O(n + m)",
     "runtime": "205 ms (beats 9.07%)",
