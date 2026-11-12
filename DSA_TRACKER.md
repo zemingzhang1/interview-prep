@@ -164,9 +164,11 @@ the sheet structure, the sync direction, and the study plan.
   carried over, and that is where the 99th-percentile memory comes from. Tests
   validate the *ordering* rather than comparing to a literal list, since any
   valid topological order is a correct answer.
-- Sheet rows for #109 and #103 are **still "Not started"** — not updated,
-  because `Repo link` cannot be filled until the repo is pushed. See open
-  task 2.
+- 2026-11-12: Sheet back-filled for both. `Tracker!F104:H104` (#103) and
+  `Tracker!F110:H110` (#109) set to Done, with the date and the notes above.
+  Column I `Repo link` left empty on both — nothing to link to until the repo
+  is pushed. `Progress` recalculated on its own: Topological sort 2/13 (15%),
+  total 3/177 (2%).
 
 ## Open tasks
 1. ~~Add 3 problems to Topological sort~~ — done 2026-11-12 (#175 to #177).
@@ -176,9 +178,8 @@ the sheet structure, the sync direction, and the study plan.
    branch `main`, folder `/docs`), and rebuild with
    `INTERVIEW_PREP_REPO_URL=<url> python tools/build_tracker.py` so the page's
    code column links to GitHub.
-4. **Back-fill the sheet** for the two solved problems (#109, #103): Status,
-   Date done, Notes, Repo link. Blocked on task 3 for the link only — status
-   and notes could go in now.
+4. ~~Back-fill the sheet for #109 and #103~~ — done 2026-11-12 (Status, Date
+   done, Notes). **Still to do: their `Repo link`**, once task 3 is done.
 5. **Set up the sync** (sheet row ↔ repo file, both directions) keyed on the
    LeetCode slug, as a script or a Claude Code skill. Sheets access is
    available, so this is no longer blocked. Should also write
