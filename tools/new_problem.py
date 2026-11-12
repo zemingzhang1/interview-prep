@@ -101,6 +101,7 @@ def html_to_text(raw: str) -> str:
     text = re.sub(r"<[^>]+>", "", text)
     text = html.unescape(text)
     text = text.replace("\xa0", " ")
+    text = re.sub(r"^\t+", "", text, flags=re.M)  # nested <ul> indentation
     text = re.sub(r"[ \t]+\n", "\n", text)
     text = re.sub(r"\n{3,}", "\n\n", text)
     return "\n".join(line.rstrip() for line in text.strip().splitlines())

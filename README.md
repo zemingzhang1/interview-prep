@@ -89,7 +89,11 @@ Nothing is pushed yet. When I do:
 
 `docs/.nojekyll` is already there so GitHub Pages serves the directory as-is.
 
-## Conventions
+## Context and conventions
+
+[DSA_TRACKER.md](DSA_TRACKER.md) holds the study plan, the sheet this repo
+mirrors, the sync rules and the open tasks. [CLAUDE.md](CLAUDE.md) points
+Claude Code at both.
 
 See [CONVENTIONS.md](CONVENTIONS.md) for the file format — the `META` block,
 the docstring sections and the test layout. `tools/build_tracker.py` reads
