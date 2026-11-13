@@ -173,6 +173,13 @@ the sheet structure, the sync direction, and the study plan.
   above, and the solution file's `META["status"]` matches the sheet.
   The `__kahn-flat-arrays` variant of 2050 stays Done: it is a reference
   rewrite, not an attempt, so it is not the thing being redone.
+- 2026-11-13: Repo published **public** at
+  https://github.com/ZMZ-commits/interview-prep and Pages went live at
+  https://zmz-commits.github.io/interview-prep/. Before the first push, the
+  sheet URL and the personal/employer context were moved into the git-ignored
+  `PRIVATE_CONTEXT.md` and the three commits that contained them were
+  rewritten, so nothing private is in the published history. `Repo link`
+  filled for #103 and #109.
   Column I `Repo link` left empty on both — nothing to link to until the repo
   is pushed. `Progress` recalculated on its own: Topological sort 2/13 (15%),
   total 3/177 (2%).
@@ -188,8 +195,9 @@ the sheet structure, the sync direction, and the study plan.
    **The repo is public:** keep personal and employer details, and the sheet's
    URL, in `PRIVATE_CONTEXT.md` (git-ignored). The three commits that once
    held them were rewritten before the first push, so they are not in history.
-4. ~~Back-fill the sheet for #109 and #103~~ — done 2026-11-12 (Status, Date
-   done, Notes). **Still to do: their `Repo link`**, once task 3 is done.
+4. ~~Back-fill the sheet for #109 and #103~~ — done; `Repo link` filled
+   2026-11-13 (`Tracker!I104`, `Tracker!I110`), both pointing at the primary
+   solution file on `main`.
 5. **Set up the sync** (sheet row ↔ repo file, both directions) keyed on the
    LeetCode slug, as a script or a Claude Code skill. Sheets access is
    available, so this is no longer blocked. Should also write
