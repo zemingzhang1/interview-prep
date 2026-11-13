@@ -16,6 +16,7 @@ import ast
 import datetime as dt
 import html
 import os
+import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -94,11 +95,22 @@ def collect() -> list[dict]:
     return metas
 
 
+# Set by --standalone: render the code column as plain text instead of links,
+# for a build served somewhere that has no repo next to it.
+STANDALONE = False
+
+
 def code_link(rel_path: str) -> str:
     if REPO_URL:
         return f"{REPO_URL.rstrip('/')}/blob/{BRANCH}/{rel_path}"
     # Served from docs/, so climb one level back into the repo.
     return f"../{rel_path}"
+
+
+def code_cell(rel_path: str) -> str:
+    if STANDALONE:
+        return f"<span class=code title='{e(rel_path)}'>{e(rel_path.split('/')[-1])}</span>"
+    return f"<a class=code href='{e(code_link(rel_path))}'>code</a>"
 
 
 def sort_key(meta: dict):
@@ -130,7 +142,7 @@ def render(metas: list[dict]) -> str:
             f"<td><span class='pill {STATUS_CLASS.get(status, 'todo')}'>{e(status)}</span></td>"
             f"<td class=num>{e(m.get('date_done'))}</td>"
             f"<td class=cx>{e(m.get('time_complexity'))}</td>"
-            f"<td><a class=code href='{e(code_link(m['_path']))}'>code</a></td>"
+            f"<td>{code_cell(m['_path'])}</td>"
             f"<td class=notes>{e(m.get('notes'))}</td>"
             "</tr>"
         )
@@ -239,9 +251,15 @@ def render(metas: list[dict]) -> str:
 <body>
 <div class="wrap">
   <h1>Interview prep tracker</h1>
-  <p class="sub">Generated from the solution files in this repo. Click a problem
-  for LeetCode, or <strong>code</strong> for the solution, its test cases and
-  the full problem statement.</p>
+  <p class="sub">{
+    "Snapshot of the interview-prep repo. Each problem links to LeetCode; the "
+    "last column names the file holding the solution, its test cases and the "
+    "full problem statement."
+    if STANDALONE else
+    "Generated from the solution files in this repo. Click a problem for "
+    "LeetCode, or <strong>code</strong> for the solution, its test cases and "
+    "the full problem statement."
+  }</p>
 
   <div class="cards">
     <div class="card"><div class="k">Written up</div><div class="v">{total}</div></div>
@@ -280,12 +298,22 @@ def render(metas: list[dict]) -> str:
 
 
 def main() -> int:
+    global STANDALONE
+
+    argv = sys.argv[1:]
+    STANDALONE = "--standalone" in argv
+    argv = [a for a in argv if a != "--standalone"]
+
     metas = collect()
-    out = REPO_ROOT / "docs" / "index.html"
-    out.parent.mkdir(exist_ok=True)
+    out = Path(argv[0]).resolve() if argv else REPO_ROOT / "docs" / "index.html"
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(render(metas), encoding="utf-8")
-    print(f"Wrote {out.relative_to(REPO_ROOT).as_posix()} with {len(metas)} problem(s).")
-    if not REPO_URL:
+    try:
+        shown = out.relative_to(REPO_ROOT).as_posix()
+    except ValueError:
+        shown = str(out)
+    print(f"Wrote {shown} with {len(metas)} problem(s).")
+    if not REPO_URL and not STANDALONE:
         print("Tip: set INTERVIEW_PREP_REPO_URL (or REPO_URL in this file) once you")
         print("push, so the Code column links to GitHub rather than a relative path.")
     return 0
