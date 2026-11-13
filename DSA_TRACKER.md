@@ -16,7 +16,10 @@ curated list of 177 LeetCode problems, grouped by topic, is tracked in a Google
 Sheet. This repo holds his solutions. The sheet and the repo must stay in sync.
 
 - **Sheet (source of truth for status):** a private Google Sheet (URL and ID in `PRIVATE_CONTEXT.md`, which is not in this repo)
-- **Repo:** `F:\Projects\interview-prep` — local only, no remote yet (`<TODO: add GitHub URL once pushed>`)
+- **Repo:** https://github.com/ZMZ-commits/interview-prep (public) — local
+  working copy at `F:\Projects\interview-prep`
+- **Tracker page:** https://zmz-commits.github.io/interview-prep/ (GitHub
+  Pages, served from `/docs` on `main`)
 - **Language:** Python 3.11.
 
 ## Sheet structure
@@ -177,11 +180,14 @@ the sheet structure, the sync direction, and the study plan.
 ## Open tasks
 1. ~~Add 3 problems to Topological sort~~ — done 2026-11-12 (#175 to #177).
 2. ~~Add column I `Repo link`~~ — done 2026-11-12. Fill it as problems are solved.
-3. ~~Create the repo~~ — done 2026-11-10, local only. **Still to do: push it**,
-   add the GitHub URL at the top of this file, enable Pages (Settings → Pages →
-   branch `main`, folder `/docs`), and rebuild with
-   `INTERVIEW_PREP_REPO_URL=<url> python tools/build_tracker.py` so the page's
-   code column links to GitHub.
+3. ~~Create the repo, push it, enable Pages~~ — done 2026-11-13. Public at
+   https://github.com/ZMZ-commits/interview-prep, page live at
+   https://zmz-commits.github.io/interview-prep/. `build_tracker.py` now
+   defaults `REPO_URL` to the repo, so the code column links to GitHub without
+   setting anything.
+   **The repo is public:** keep personal and employer details, and the sheet's
+   URL, in `PRIVATE_CONTEXT.md` (git-ignored). The three commits that once
+   held them were rewritten before the first push, so they are not in history.
 4. ~~Back-fill the sheet for #109 and #103~~ — done 2026-11-12 (Status, Date
    done, Notes). **Still to do: their `Repo link`**, once task 3 is done.
 5. **Set up the sync** (sheet row ↔ repo file, both directions) keyed on the

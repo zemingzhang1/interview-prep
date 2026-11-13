@@ -21,9 +21,11 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 
-# Set this once you push, so the "Code" column links to GitHub instead of a
-# relative path. Example: "https://github.com/your-user/interview-prep"
-REPO_URL = os.environ.get("INTERVIEW_PREP_REPO_URL", "")
+# Where the "Code" column points. Override with INTERVIEW_PREP_REPO_URL, or set
+# it to "" to fall back to paths relative to docs/.
+REPO_URL = os.environ.get(
+    "INTERVIEW_PREP_REPO_URL", "https://github.com/ZMZ-commits/interview-prep"
+)
 BRANCH = "main"
 
 # Topic order matches the tracker spreadsheet.

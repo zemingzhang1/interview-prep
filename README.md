@@ -71,23 +71,18 @@ python tools/build_tracker.py
 
 Then open `docs/index.html` in a browser, or let GitHub Pages serve it.
 
-## Publishing the tracker
+## The tracker page
 
-Nothing is pushed yet. When I do:
+Live at **https://zmz-commits.github.io/interview-prep/**, served by GitHub
+Pages from `/docs` on `main`. Rebuild it with `python tools/build_tracker.py`
+and push; `docs/.nojekyll` keeps Pages from running Jekyll over it.
 
-1. Create the remote, push `main`.
-2. Repo **Settings → Pages → Source: Deploy from a branch**, branch `main`,
-   folder `/docs`.
-3. Set the repo URL so the *code* column links to GitHub rather than a
-   relative path, then rebuild:
+`python tools/build_tracker.py --standalone out.html` builds a copy for
+hosting somewhere without the repo next to it: the code column becomes plain
+filenames instead of links.
 
-   ```bash
-   INTERVIEW_PREP_REPO_URL=https://github.com/<user>/interview-prep python tools/build_tracker.py
-   ```
-
-   (Or edit `REPO_URL` at the top of `tools/build_tracker.py`.)
-
-`docs/.nojekyll` is already there so GitHub Pages serves the directory as-is.
+**This repo is public.** Personal details, employer context and the tracker
+sheet's URL belong in `PRIVATE_CONTEXT.md`, which is git-ignored.
 
 ## Context and conventions
 
