@@ -16,6 +16,10 @@ env/
 Thumbs.db
 desktop.ini
 
+# Private context: personal and employer details, and the tracker sheet's URL.
+# This repo is public — keep anything of that kind here and out of git.
+PRIVATE_CONTEXT.md
+
 # Scratch work that shouldn't be part of the record.
 non-leetcode/_scratch/*
 !non-leetcode/_scratch/.gitkeep
