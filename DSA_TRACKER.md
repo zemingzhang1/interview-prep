@@ -16,9 +16,10 @@ curated list of 177 LeetCode problems, grouped by topic, is tracked in a Google
 Sheet. This repo holds his solutions. The sheet and the repo must stay in sync.
 
 - **Sheet (source of truth for status):** a private Google Sheet (URL and ID in `PRIVATE_CONTEXT.md`, which is not in this repo)
-- **Repo:** https://github.com/ZMZ-commits/interview-prep (public) — local
+- **Repo:** https://github.com/zemingzhang1/interview-prep (public; copied
+  2026-12-09 from https://github.com/ZMZ-commits/interview-prep with full history) — local
   working copy at `F:\Projects\interview-prep`
-- **Tracker page:** https://zmz-commits.github.io/interview-prep/ (GitHub
+- **Tracker page:** https://zemingzhang1.github.io/interview-prep/ (GitHub
   Pages, served from `/docs` on `main`)
 - **Language:** Python 3.11.
 
@@ -183,6 +184,12 @@ the sheet structure, the sync direction, and the study plan.
   Column I `Repo link` left empty on both — nothing to link to until the repo
   is pushed. `Progress` recalculated on its own: Topological sort 2/13 (15%),
   total 3/177 (2%).
+- 2026-12-09: Repo copied with full history to
+  https://github.com/zemingzhang1/interview-prep (public) and Pages enabled at
+  https://zemingzhang1.github.io/interview-prep/. `build_tracker.py` now
+  defaults `REPO_URL` to the new repo and `docs/index.html` was rebuilt. The
+  sheet's `Repo link` column and the local working copy's remote still point
+  at ZMZ-commits until they are switched over.
 
 ## Open tasks
 1. ~~Add 3 problems to Topological sort~~ — done 2026-11-12 (#175 to #177).

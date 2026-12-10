@@ -73,7 +73,7 @@ Then open `docs/index.html` in a browser, or let GitHub Pages serve it.
 
 ## The tracker page
 
-Live at **https://zmz-commits.github.io/interview-prep/**, served by GitHub
+Live at **https://zemingzhang1.github.io/interview-prep/**, served by GitHub
 Pages from `/docs` on `main`. Rebuild it with `python tools/build_tracker.py`
 and push; `docs/.nojekyll` keeps Pages from running Jekyll over it.
 

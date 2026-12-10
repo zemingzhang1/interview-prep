@@ -24,7 +24,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # Where the "Code" column points. Override with INTERVIEW_PREP_REPO_URL, or set
 # it to "" to fall back to paths relative to docs/.
 REPO_URL = os.environ.get(
-    "INTERVIEW_PREP_REPO_URL", "https://github.com/ZMZ-commits/interview-prep"
+    "INTERVIEW_PREP_REPO_URL", "https://github.com/zemingzhang1/interview-prep"
 )
 BRANCH = "main"
 
