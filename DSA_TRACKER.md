@@ -187,9 +187,10 @@ the sheet structure, the sync direction, and the study plan.
 - 2026-12-09: Repo copied with full history to
   https://github.com/zemingzhang1/interview-prep (public) and Pages enabled at
   https://zemingzhang1.github.io/interview-prep/. `build_tracker.py` now
-  defaults `REPO_URL` to the new repo and `docs/index.html` was rebuilt. The
-  sheet's `Repo link` column and the local working copy's remote still point
-  at ZMZ-commits until they are switched over.
+  defaults `REPO_URL` to the new repo and `docs/index.html` was rebuilt.
+  Local working copy switched the same day: `origin` is now zemingzhang1, and
+  the old repo stays as the `zmz-commits` remote. The sheet's `Repo link`
+  column still points at ZMZ-commits URLs.
 
 ## Open tasks
 1. ~~Add 3 problems to Topological sort~~ — done 2026-11-12 (#175 to #177).
