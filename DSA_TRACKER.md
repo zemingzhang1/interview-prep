@@ -17,7 +17,8 @@ Sheet. This repo holds his solutions. The sheet and the repo must stay in sync.
 
 - **Sheet (source of truth for status):** a private Google Sheet (URL and ID in `PRIVATE_CONTEXT.md`, which is not in this repo)
 - **Repo:** https://github.com/zemingzhang1/interview-prep (public; copied
-  2026-12-09 from https://github.com/ZMZ-commits/interview-prep with full history) — local
+  2026-12-09 from ZMZ-commits/interview-prep with full history; the old repo was
+  deleted 2026-12-10) — local
   working copy at `F:\Projects\interview-prep`
 - **Tracker page:** https://zemingzhang1.github.io/interview-prep/ (GitHub
   Pages, served from `/docs` on `main`)
@@ -188,16 +189,18 @@ the sheet structure, the sync direction, and the study plan.
   https://github.com/zemingzhang1/interview-prep (public) and Pages enabled at
   https://zemingzhang1.github.io/interview-prep/. `build_tracker.py` now
   defaults `REPO_URL` to the new repo and `docs/index.html` was rebuilt.
-  Local working copy switched the same day: `origin` is now zemingzhang1, and
-  the old repo stays as the `zmz-commits` remote. The sheet's `Repo link`
-  column still points at ZMZ-commits URLs.
+  Local working copy switched the same day: `origin` is now zemingzhang1.
+- 2026-12-10: Sheet `Repo link` cells (rows 104 and 110) repointed to
+  zemingzhang1. Old repo ZMZ-commits/interview-prep deleted, which also took
+  down zmz-commits.github.io/interview-prep; the `zmz-commits` remote was
+  removed from the local working copy.
 
 ## Open tasks
 1. ~~Add 3 problems to Topological sort~~ — done 2026-11-12 (#175 to #177).
 2. ~~Add column I `Repo link`~~ — done 2026-11-12. Fill it as problems are solved.
 3. ~~Create the repo, push it, enable Pages~~ — done 2026-11-13. Public at
-   https://github.com/ZMZ-commits/interview-prep, page live at
-   https://zmz-commits.github.io/interview-prep/. `build_tracker.py` now
+   ZMZ-commits/interview-prep (moved to zemingzhang1 on 2026-12-09, old repo
+   deleted 2026-12-10). `build_tracker.py` now
    defaults `REPO_URL` to the repo, so the code column links to GitHub without
    setting anything.
    **The repo is public:** keep personal and employer details, and the sheet's
